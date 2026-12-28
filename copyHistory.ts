@@ -25,7 +25,11 @@ for (const file of readdirSync(srcDir, { withFileTypes: true })) {
     const lowerName = file.name.toLowerCase();
     if (lowerName.endsWith(".json")) {
         console.log("[DEBUG] Reformatting json", file.name);
-        writeFileSync(dstPath, stringify(JSON.parse(readFileSync(srcPath, "utf-8")), {
+        const data = JSON.parse(readFileSync(srcPath, "utf-8"));
+        if (data["^updateTime"]) {
+            delete data["^updateTime"];
+        }
+        writeFileSync(dstPath, stringify(data, {
             space: 1,
         }) as string);
     } else if (lowerName.endsWith(".md")) {
